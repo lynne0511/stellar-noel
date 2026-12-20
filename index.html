@@ -15,6 +15,11 @@
 </head>
 <body>
 <div id="tip">正在加载… 需要联网</div>
+<div class="bar">
+  <button id="btnAssemble">聚合</button>
+  <button id="btnScatter">散开</button>
+  <button id="btnReplay">重播</button>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
@@ -268,13 +273,11 @@ if (typeof THREE === "undefined") {
   lights.frustumCulled = false;
   scene.add(lights);
 
-  // 树干
   var trunkMat = new THREE.MeshStandardMaterial({ color: 0x2a1a10, roughness: 0.9, metalness: 0.1 });
   var trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.14, TREE_H * 0.92, 12), trunkMat);
   trunk.position.y = TREE_H * 0.46;
   scene.add(trunk);
 
-  // 彩球
   var baubPos = [];
   for (var b1 = 0; b1 < 90; b1++) {
     var t1 = Math.pow(Math.random(), 0.8);
@@ -297,7 +300,6 @@ if (typeof THREE === "undefined") {
   baubMesh.instanceMatrix.needsUpdate = true;
   scene.add(baubMesh);
 
-  // 五角星
   function starShapeGeo(outer, inner) {
     var shape = new THREE.Shape();
     var n = 5;
@@ -342,7 +344,6 @@ if (typeof THREE === "undefined") {
   topStar.position.set(0, TREE_H + 0.16, 0);
   scene.add(topStar);
 
-  // 礼盒
   var giftCols = [0xa82030, 0x2a50a0, 0xd0a030, 0x1f7a4a];
   var gifts = [];
   var gp = [[-0.95, 0.12, 0.35], [0.85, 0.14, 0.3], [-0.35, 0.1, -0.75], [0.5, 0.11, -0.6]];
@@ -354,7 +355,6 @@ if (typeof THREE === "undefined") {
     gifts.push(gm);
   }
 
-  // 烟花
   var FW_MAX = 2600;
   var fwGeo = new THREE.BufferGeometry();
   var fwPos = new Float32Array(FW_MAX * 3);
@@ -447,9 +447,12 @@ if (typeof THREE === "undefined") {
     composer.render();
   }
 
-  document.getElementById("btnAssemble").onclick = function () { target = 1; if (morph >= 1) { showActive = true; showTime = 0; } };
-  document.getElementById("btnScatter").onclick = function () { target = 0; showActive = false; showTime = -100; };
-  document.getElementById("btnReplay").onclick = function () { if (morph >= 1) { showTime = 0; showActive = true; fwList.length = 0; fwTimer = 0; } };
+  var bA = document.getElementById("btnAssemble");
+  if (bA) bA.onclick = function () { target = 1; if (morph >= 1) { showActive = true; showTime = 0; } };
+  var bS = document.getElementById("btnScatter");
+  if (bS) bS.onclick = function () { target = 0; showActive = false; showTime = -100; };
+  var bR = document.getElementById("btnReplay");
+  if (bR) bR.onclick = function () { if (morph >= 1) { showTime = 0; showActive = true; fwList.length = 0; fwTimer = 0; } };
 
   window.addEventListener("resize", function () {
     camera.aspect = window.innerWidth / window.innerHeight;
@@ -463,10 +466,5 @@ if (typeof THREE === "undefined") {
 })();
 }
 </script>
-<div class="bar">
-  <button id="btnAssemble">聚合</button>
-  <button id="btnScatter">散开</button>
-  <button id="btnReplay">重播</button>
-</div>
 </body>
 </html>
